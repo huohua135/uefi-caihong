@@ -1,7 +1,5 @@
 name: build-one
 
-# Single-device firmware build. Hard-wired to caihong so the log stays small
-# and a compile error in the platform package is easy to find.
 on:
   workflow_dispatch:
 
@@ -10,15 +8,22 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: apt update
-        run: sudo apt-get update
+        with:
+          submodules: recursive
+      - name: Layout check
+        run: |
+          pwd
+          ls -la | head -15
+          echo "--- Resources/Configs ---"
+          ls -l Resources/Configs 2>&1 | head -10
+          echo "--- caihong.toml ---"
+          cat Resources/Configs/caihong.toml 2>&1 | head -20
       - name: Setup
         run: bash ./setup_env.sh -p apt
       - name: Build
         run: ./build_uefi.py -d caihong -r DEBUG -m 0 -c
       - name: Show output
-        run: |
-          ls -l Build/*/DEBUG_CLANGPDB/FV/*.fd Build/*/DEBUG_CLANGPDB/FV/*.gz Mu-caihong-*.img BootShim/BootShim.bin 2>/dev/null || true
+        run: ls -l Build/*/DEBUG_CLANGPDB/FV/*.fd Mu-caihong-*.img BootShim/BootShim.bin 2>/dev/null || true
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
