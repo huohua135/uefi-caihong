@@ -1,0 +1,33 @@
+name: build-caihong
+
+# Single-device firmware build with a small log, so a compile error in
+# caihongPkg is easy to read (the all-devices workflow produces a 60+ MB log).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'Platforms/OnePlus/**'
+      - 'Binaries/giulia/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup
+        run: bash ./setup_env.sh -p apt
+      - name: Build caihong
+        run: ./build_uefi.py -d caihong -r DEBUG -m 0 -c
+      - name: Show output
+        run: |
+          ls -l Build/*/DEBUG_CLANGPDB/FV/*.fd Build/*/DEBUG_CLANGPDB/FV/*.gz Mu-caihong-*.img BootShim/BootShim.bin 2>/dev/null || true
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: fd-caihong
+          path: |
+            Build/*/DEBUG_CLANGPDB/FV/*.fd
+            Build/*/DEBUG_CLANGPDB/FV/*.gz
+            Mu-caihong-*.img
+            BootShim/BootShim.bin
