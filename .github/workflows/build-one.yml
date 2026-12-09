@@ -13,13 +13,20 @@ jobs:
       - name: Layout check
         run: |
           pwd
-          ls -la | head -15
-          echo "--- Resources/Configs ---"
-          ls -l Resources/Configs 2>&1 | head -10
-          echo "--- caihong.toml ---"
-          cat Resources/Configs/caihong.toml 2>&1 | head -20
+          ls -l Resources/Configs/caihong.toml
       - name: Setup
-        run: bash ./setup_env.sh -p apt
+        run: |
+          for attempt in 1 2 3; do
+            echo "::group::setup attempt $attempt"
+            if bash ./setup_env.sh -p apt; then
+              echo "setup ok"
+              break
+            fi
+            echo "setup failed, refreshing apt lists"
+            sudo apt-get update || true
+            sleep 15
+          done
+          test -f pip-requirements.txt || true
       - name: Build
         run: ./build_uefi.py -d caihong -r DEBUG -m 0 -c
       - name: Show output
