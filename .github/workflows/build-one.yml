@@ -1,0 +1,30 @@
+name: build-one
+
+# Single-device firmware build. Hard-wired to caihong so the log stays small
+# and a compile error in the platform package is easy to find.
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: apt update
+        run: sudo apt-get update
+      - name: Setup
+        run: bash ./setup_env.sh -p apt
+      - name: Build
+        run: ./build_uefi.py -d caihong -r DEBUG -m 0 -c
+      - name: Show output
+        run: |
+          ls -l Build/*/DEBUG_CLANGPDB/FV/*.fd Build/*/DEBUG_CLANGPDB/FV/*.gz Mu-caihong-*.img BootShim/BootShim.bin 2>/dev/null || true
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: fd-caihong
+          path: |
+            Build/*/DEBUG_CLANGPDB/FV/*.fd
+            Build/*/DEBUG_CLANGPDB/FV/*.gz
+            Mu-caihong-*.img
+            BootShim/BootShim.bin
