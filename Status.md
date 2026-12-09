@@ -5648,3 +5648,23 @@
 </details>
 
 </details>
+## OnePlus Pad Pro
+
+**State:** Active <br>
+**Codename:** caihong
+
+**Contributors:** [huohua135](https://github.com/huohua135/)
+
+### UEFI Status
+
+| Feature            | Description    | State |
+|:-------------------|:---------------|:-----:|
+| Display            | GOP bring-up   | ❔    |
+| Internal Storage   |                | ❌    |
+| Side Buttons       |                | ❔    |
+| USB Host Mode      |                | ❌    |
+| USB Device Mode    |                | ❌    |
+| USB Power Delivery |                | ❌    |
+| SD Card            |                | ❌    |
+| Windows Boot       |                | ❌    |
+| Linux Boot         |                | ❌    |
