@@ -30,7 +30,7 @@
   INF Binaries/giulia/QcomPkg/Drivers/HALIOMMUDxe/HALIOMMUDxe.inf
   INF Binaries/giulia/QcomPkg/Drivers/HWIODxe/HWIODxe.inf
   INF Binaries/giulia/QcomPkg/Drivers/TLMMDxe/TLMMDxe.inf
-#   INF Binaries/giulia/QcomPkg/Drivers/PmicDxe/PmicDxeLa.inf
+  INF Binaries/giulia/QcomPkg/Drivers/PmicDxe/PmicDxeLa.inf
 
   INF MdeModulePkg/Universal/DevicePathDxe/DevicePathDxe.inf
 
@@ -40,7 +40,7 @@
   INF FatPkg/EnhancedFatDxe/Fat.inf
   INF MdeModulePkg/Universal/Disk/UnicodeCollation/EnglishDxe/EnglishDxe.inf
 
-#   INF Binaries/giulia/QcomPkg/Drivers/UFSDxe/UFSDxe.inf
+  INF Binaries/giulia/QcomPkg/Drivers/UFSDxe/UFSDxe.inf
   INF Binaries/giulia/QcomPkg/Drivers/CmdDbDxe/CmdDbDxe.inf
   INF Binaries/giulia/QcomPkg/Drivers/PwrUtilsDxe/PwrUtilsDxe.inf
   INF Binaries/giulia/QcomPkg/Drivers/RpmhDxe/RpmhDxe.inf
@@ -48,7 +48,7 @@
   INF Binaries/giulia/QcomPkg/Drivers/ULogDxe/ULogDxe.inf
   INF Binaries/giulia/QcomPkg/Drivers/VcsDxe/VcsDxe.inf
   INF Binaries/giulia/QcomPkg/Drivers/ClockDxe/ClockDxe.inf
-#   INF Binaries/giulia/QcomPkg/Drivers/SPMIDxe/SPMIDxe.inf
+  INF Binaries/giulia/QcomPkg/Drivers/SPMIDxe/SPMIDxe.inf
   INF Binaries/giulia/QcomPkg/Drivers/ICBDxe/ICBDxe.inf
   INF Binaries/giulia/QcomPkg/Drivers/SmemDxe/SmemDxe.inf
 
@@ -72,22 +72,22 @@
   INF Binaries/giulia/QcomPkg/Drivers/FeatureEnablerDxe/FeatureEnablerDxe.inf
 
 !if $(USE_CUSTOM_DISPLAY_DRIVER) == 1
-INF caihongPkg/Binaries/caihong/DisplayDxe/DisplayDxe.inf
+  INF Binaries/giulia/QcomPkg/Drivers/DisplayDxe/DisplayDxe.inf
 !else
-# INF SiliciumPkg/Drivers/SimpleFbDxe/SimpleFbDxe.inf
+  INF SiliciumPkg/Drivers/SimpleFbDxe/SimpleFbDxe.inf
 !endif
 
   INF Binaries/giulia/QcomPkg/Drivers/ButtonsDxe/ButtonsDxe.inf
-#   INF Binaries/giulia/QcomPkg/Drivers/ChargerExDxe/ChargerExDxe.inf
+  INF Binaries/giulia/QcomPkg/Drivers/ChargerExDxe/ChargerExDxe.inf
   INF Binaries/giulia/QcomPkg/Drivers/IPCCDxe/IPCCDxe.inf
   INF Binaries/giulia/QcomPkg/Drivers/Smp2pDxe/Smp2pDxe.inf
   INF Binaries/giulia/QcomPkg/Drivers/SSRDxe/SSRDxe.inf
   # Crashes
   # INF Binaries/giulia/QcomPkg/Drivers/GLinkDxe/GLinkDxe.inf
-#   INF Binaries/giulia/QcomPkg/Drivers/OcdtDxe/OplusProject.inf
-#   INF Binaries/giulia/QcomPkg/Drivers/PmicGlinkDxe/PmicGlinkDxe.inf
-#   INF Binaries/giulia/QcomPkg/Drivers/QcomChargerDxe/QcomChargerDxeLA.inf
-#   INF Binaries/giulia/QcomPkg/Drivers/UsbPwrCtrlDxe/UsbPwrCtrlDxe.inf
+  INF Binaries/giulia/QcomPkg/Drivers/OcdtDxe/OplusProject.inf
+  INF Binaries/giulia/QcomPkg/Drivers/PmicGlinkDxe/PmicGlinkDxe.inf
+  INF Binaries/giulia/QcomPkg/Drivers/QcomChargerDxe/QcomChargerDxeLA.inf
+  INF Binaries/giulia/QcomPkg/Drivers/UsbPwrCtrlDxe/UsbPwrCtrlDxe.inf
   INF Binaries/giulia/QcomPkg/Drivers/TsensDxe/TsensDxe.inf
   INF Binaries/giulia/QcomPkg/Drivers/LimitsDxe/LimitsDxe.inf
   INF Binaries/giulia/QcomPkg/Drivers/DDRInfoDxe/DDRInfoDxe.inf
