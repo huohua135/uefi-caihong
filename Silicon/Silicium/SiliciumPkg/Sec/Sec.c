@@ -192,6 +192,12 @@ SecMain (VOID)
   CheckHobList ();
 
   // Decompress all FVs
+  {
+    UINT32 *Dbg = (UINT32 *)(UINTN)FixedPcdGet64 (PcdFdBaseAddress);
+    DEBUG ((EFI_D_ERROR, "SEC: FdSize %x FV words %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x\n",
+      (UINT32)FixedPcdGet64 (PcdFdSize),
+      Dbg[0], Dbg[1], Dbg[2], Dbg[3], Dbg[4], Dbg[5], Dbg[6], Dbg[7], Dbg[8], Dbg[9], Dbg[10], Dbg[11]));
+  }
   Status = DecompressFirstFv ();
   DEBUG ((EFI_D_WARN, "SEC: FV decompressed (%r)\n", Status));
   if (EFI_ERROR (Status)) {
