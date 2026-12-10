@@ -72,9 +72,9 @@
   INF Binaries/giulia/QcomPkg/Drivers/FeatureEnablerDxe/FeatureEnablerDxe.inf
 
 !if $(USE_CUSTOM_DISPLAY_DRIVER) == 1
-#   INF Binaries/giulia/QcomPkg/Drivers/DisplayDxe/DisplayDxe.inf
+INF caihongPkg/Binaries/caihong/DisplayDxe/DisplayDxe.inf
 !else
-  INF SiliciumPkg/Drivers/SimpleFbDxe/SimpleFbDxe.inf
+# INF SiliciumPkg/Drivers/SimpleFbDxe/SimpleFbDxe.inf
 !endif
 
   INF Binaries/giulia/QcomPkg/Drivers/ButtonsDxe/ButtonsDxe.inf
